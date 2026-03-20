@@ -1,0 +1,52 @@
+package com.capgemini.controller;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.capgemini.model.entity.Book;
+import com.capgemini.model.service.BookService;
+
+@RestController
+@RequestMapping("/orders")
+public class BookController {
+
+    @Autowired
+    private BookService service;
+
+    @PostMapping
+    public Map<String, Object> createOrder(@RequestBody Book order) {
+        return service.createOrder(order);
+    }
+
+    @GetMapping("/{id}")
+    public Object getOrder(@PathVariable Integer id) {
+        return service.getOrderById(id);
+    }
+
+    @GetMapping
+    public List<Book> getAllOrders() {
+        return service.getAllOrders();
+    }
+
+    @PutMapping("/{id}")
+    public Map<String, String> updateOrder(@PathVariable Integer id,
+                                           @RequestBody Book order) {
+        return service.updateOrder(id, order);
+    }
+
+    @DeleteMapping("/{id}")
+    public Map<String, String> cancelOrder(@PathVariable Integer id) {
+        return service.cancelOrder(id);
+    }
+}

@@ -1,0 +1,85 @@
+package com.capgemini.model.service;
+
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.capgemini.model.entity.Order;
+import com.capgemini.model.repository.OrderRepository;
+
+@Service
+public class OrderService {
+	
+	@Autowired
+	OrderRepository employeeRepository;
+	
+	public void saveOrder(Order order) {
+		employeeRepository.save(order);
+		System.out.println("Order saved successfully");
+	}
+	
+	public void saveOrders(List<Order> orders) {
+		employeeRepository.saveAll(orders);
+		System.out.println("Employee saved successfully");
+	}
+	
+	public Order getEmployee(Integer id) {
+		return employeeRepository.findById(id).get();
+	}
+	
+	public List<Order> getEmployees() {
+		return employeeRepository.findAll();
+	}
+	
+	public Order updateEmployee(Integer id, Order newEmployee) {
+		Order existing = employeeRepository.findById(id).get();
+		if(newEmployee != null) {
+			if(existing != null) {
+				existing.setName(newEmployee.getName());
+				existing.setMailId(newEmployee.getMailId());
+				existing.setContactNumber(newEmployee.getContactNumber());
+			}
+		}
+		return employeeRepository.save(existing);
+	}
+	
+	public void deleteEmployee(Integer id) {
+		Order existing = employeeRepository.findById(id).get();
+		employeeRepository.deleteById(id);
+	}
+	
+	public void deleteEmployees() {
+		employeeRepository.deleteAll();;
+	}
+	
+	public Order updateEmployeeDetails(Integer id, Map<String, Object> fields) {
+		Order existing = employeeRepository.findById(id).get();
+		for(Map.Entry<String, Object> field : fields.entrySet()) {
+			String key = field.getKey();
+			Object value = field.getValue();
+			if(key.equals("name")) {
+				existing.setName((String) value);
+			}
+			if(key.equals("mailId")) {
+				existing.setMailId((String) value);
+			}
+			if(key.equals("contactNumber")) {
+				existing.setContactNumber((Long) value);
+			}
+		}
+		return employeeRepository.save(existing);
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+}
