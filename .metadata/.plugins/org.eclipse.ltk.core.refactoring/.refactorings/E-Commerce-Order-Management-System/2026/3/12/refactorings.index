@@ -1,0 +1,6 @@
+1773999377723	Rename type 'Appointment'
+1773999396986	Rename type 'Doctor'
+1773999742911	Rename type 'AppointmentRepository'
+1773999756403	Rename type 'DoctorRepository'
+1773999964935	Rename type 'HospitalService'
+1774000045757	Rename type 'HospitalController'

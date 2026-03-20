@@ -6,10 +6,11 @@
 		<item key="SmartImportRootWizardPage.STORE_NESTED_PROJECTS" value="true"/>
 		<item key="SmartImportRootWizardPage.STORE_CONFIGURE_NATURES" value="true"/>
 		<list key="org.eclipse.ui.internal.wizards.datatransfer.SmartImportRootWizardPage.knownSources">
+			<item value="D:\sw-dev-test-java\Week4 Assessment\ECommerce-order-management-system"/>
 			<item value="D:\sw-dev-test-java\Week4 Assessment\employee-management-system-restful-api"/>
 		</list>
 		<section name="SmartImportWizard.dialogBounds">
-			<item key="DIALOG_X_ORIGIN" value="417"/>
+			<item key="DIALOG_X_ORIGIN" value="-26"/>
 			<item key="DIALOG_Y_ORIGIN" value="33"/>
 			<item key="DIALOG_WIDTH" value="886"/>
 			<item key="DIALOG_HEIGHT" value="646"/>
